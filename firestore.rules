@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/contacts/{contactId} {
+      // A signed-in user can read only their own contacts.
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      // Validate contact data whenever a document is created or updated.
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll([
+          'name', 'phone', 'email', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 30
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.notes is string
+        && request.resource.data.notes.size() <= 500;
+
+      // A signed-in user can delete only their own contacts.
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
