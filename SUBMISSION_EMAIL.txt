@@ -1,17 +1,16 @@
-To: theibrarbashir [confirm the complete email address from your instructor]
-Subject: CS-208 – [Section] – S25BDOCS1M01128 – Firebase Assignment
+Subject: CS-208 – Contact Manager Firebase Assignment
 
 Dear Sir,
 
-Please find my Firebase assignment submission details below.
+Please find my Firebase Contact Manager assignment details below.
 
 Full Name: Azan ur Rehman
-Class and Section: [Enter class and section]
+Class and Section: [Enter class/section]
 Roll Number: S25BDOCS1M01128
 Project Name: Contact Manager
-GitHub Repository Link: [Paste your public GitHub repository URL]
-Vercel Link: [Paste your deployed application URL]
-Firebase Project ID: [Paste your Firebase Project ID]
+GitHub Repository: [Paste your public GitHub repository URL]
+Vercel Live Link: [Paste your deployed Vercel URL]
+Firebase Project ID: azan-contact-manager
 
 Regards,
 Azan ur Rehman
